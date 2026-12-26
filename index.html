@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>UY-IQ — Think before you buy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UY-IQ — цифровой ипотечный брокер и AI-помощник покупателя квартиры. Концептуальный прототип.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F5F5F7;--c:#fff;--tx:#1D1D1F;--mu:#6E6E73;--bd:#E5E5EA;--g:#0071E3;--gd:#15803D;--i:#86868B;--dk:#1D1D1F;--bad:#DC2626}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,system-ui,sans-serif;line-height:1.45;letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:9;background:rgba(245,245,247,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.bar{max-width:1100px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:28px}
+.logo{font-weight:800;font-size:22px;cursor:pointer}.logo i{color:var(--g);font-style:normal}
+nav{display:flex;gap:4px;flex:1}nav a{padding:8px 14px;border-radius:999px;color:var(--mu);text-decoration:none;font-size:15px;cursor:pointer}
+nav a.on{background:var(--dk);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 120px}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.03;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
+h1 em{color:var(--g);font-style:normal}h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 8px}
+.lead{font-size:clamp(18px,2.4vw,24px);color:var(--mu);max-width:700px;margin:0 0 28px}
+.btn{border:0;border-radius:16px;padding:16px 28px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btn.d{background:var(--dk)}.btn.o{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.card{background:var(--c);border-radius:24px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tile{background:var(--c);border-radius:24px;padding:22px;cursor:pointer;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.ic{width:44px;height:44px;border-radius:14px;margin-bottom:14px;background:var(--g)}.ic.p{background:var(--i)}.ic.k{background:var(--dk)}
+.tile b{font-size:19px;display:block}.tile span{color:var(--mu);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.sl{margin-bottom:18px}.sl label{display:flex;justify-content:space-between;font-size:15px;color:var(--mu)}.sl b{color:var(--tx)}
+input[type=range]{width:100%;accent-color:#0071E3;height:28px}
+input[type=number]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:12px;font:inherit;margin:4px 0 10px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kp div{background:var(--c);border-radius:20px;padding:18px}.kp small{display:block;color:var(--mu)}.kp b{font-size:30px;letter-spacing:-.03em}
+.ok{color:var(--gd)}.no{color:var(--bad)}.warn{color:#B45309}
+.bank{display:flex;justify-content:space-between;align-items:center;padding:16px;border:2px solid var(--bd);border-radius:18px;margin-bottom:10px;cursor:pointer;background:#fff}
+.bank.on{border-color:var(--g);background:#EAF3FF}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.pill{padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--bd);cursor:pointer;font-size:15px}
+.pill.on{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
+.bar2{height:26px;border-radius:8px;margin:6px 0 14px;color:#fff;font-size:14px;padding:3px 10px;font-weight:600}
+.note{font-size:13px;color:var(--mu)}.row{display:flex;gap:12px;margin-top:20px}
+.chk{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd);font-size:17px}.chk input{width:22px;height:22px;accent-color:#0071E3}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--bd);font-size:13px;color:var(--mu);margin:0 6px 6px 0}
+@media(max-width:700px){nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);justify-content:space-around;padding:6px 4px 14px}nav a{font-size:11px;padding:6px 8px}.bar{gap:0}}
+</style></head><body>
+<header><div class="bar"><div class="logo" data-go="home">UY<i>·IQ</i></div><nav id="nav"></nav></div></header>
+<main id="m"></main>
+<script>
+var B=[{n:"Halyk Bank",p:"«7-20-25», первичное жильё, до 25 лет",r:7,d:20,y:25},{n:"Отбасы банк",p:"Промежуточный заём",r:8.5,d:50,y:25},{n:"Altyn Bank",p:"Стандартная ипотека, до 20 лет",r:22.3,d:20,y:20},{n:"Freedom Bank",p:"Цифровая ипотека",r:22,d:20,y:20}];
+var S={price:32,down:20,rate:7,yrs:20,inc:650,exp:250,res:4,minres:1,rep:3,fam:true,com:45,bank:0,chk:{}};
+var C={a:{price:28,rep:3.5,fur:1.5,tr:2.4,ut:2.1},b:{price:31,rep:.5,fur:.5,tr:1.2,ut:1.5}};
+var ls=0,cur='home';
+function f(x){return Math.round(x).toLocaleString('ru-RU')}
+function pay(L,r,y){var i=r/1200,n=y*12;return L*i/(1-Math.pow(1+i,-n))}
+function c(){var L=S.price*1e6*(1-S.down/100),p=pay(L,S.rate,S.yrs),left=S.inc*1000-S.exp*1000-p;return{L:L,p:p,left:left,st:S.inc*800-S.exp*1000-p,sh:p/(S.inc*1000)*100,over:p*S.yrs*12-L}}
+function sl(k,l,a,b,s,u){return '<div class="sl"><label><span>'+l+'</span><b id="v_'+k+'">'+S[k]+' '+u+'</b></label><input type="range" data-k="'+k+'" min="'+a+'" max="'+b+'" step="'+s+'" value="'+S[k]+'" data-u="'+u+'"></div>'}
+function kp(a){return '<div class="kp">'+a.map(function(x){return '<div><small>'+x[0]+'</small><b class="'+(x[2]||'')+'">'+x[1]+'</b></div>'}).join('')+'</div>'}
+function $(i){return document.getElementById(i)}
+/* ---------- views ---------- */
+var T=[['mortgage','Mortgage IQ','Платёж, переплата, стресс-тест',''],['compare','Real Cost','Что дешевле на самом деле','p'],['lab','Decision Lab','Проверь своё решение','k'],['risks','Risk Scanner','Чек-лист перед задатком',''],['lab','Regret Simulator','Что будет через 1, 3 и 5 лет','p'],['mortgage','Банки','Сравнение условий (демо)','k']];
+var V={
+home:{r:function(){return '<div style="padding:40px 0 32px"><span class="tag">Алматы · Демо-версия</span><h1>Умный выбор<br>твоего <em>будущего дома</em></h1><p class="lead">UY-IQ — цифровой ипотечный брокер. Рассчитаем платёж, сравним условия и проверим решение до того, как вы внесёте задаток.</p><button class="btn" data-go="mortgage">Рассчитать ипотеку</button> <button class="btn o" data-go="lab">Открыть Decision Lab</button></div><div class="grid">'+T.map(function(t){return '<div class="tile" data-go="'+t[0]+'"><div class="ic '+t[3]+'"></div><b>'+t[1]+'</b><span>'+t[2]+'</span></div>'}).join('')+'</div><h2 style="margin-top:56px">Почему UY-IQ</h2><div class="grid"><div class="card"><b>Независимость</b><p class="note">Не продаём квартиры и не привязаны к одному банку.</p></div><div class="card"><b>Проверка последствий</b><p class="note">Показываем, что будет с бюджетом через 1, 3 и 5 лет.</p></div><div class="card"><b>Понятные формулы</b><p class="note">Все расчёты прозрачны и проверяемы.</p></div></div><p class="note" style="margin-top:32px">Концептуальный прототип студенческой команды №12. Ставки банков ориентировочные, по публикациям 2026 года. AI не заменяет нотариуса, юриста и оценщика.</p>'}},
+mortgage:{r:function(){return '<h2>Mortgage IQ</h2><p class="lead">Двигайте ползунки: цифры меняются сразу.</p><div class="two"><div class="card">'+sl('price','Цена квартиры',10,80,1,'млн ₸')+sl('down','Первоначальный взнос',10,50,1,'%')+sl('rate','Ставка',3,25,.1,'%')+sl('yrs','Срок',5,30,1,'лет')+sl('inc','Доход в месяц',200,2000,10,'тыс. ₸')+sl('exp','Другие расходы',50,1000,10,'тыс. ₸')+'</div><div id="o"></div></div>'},
+ u:function(){var d=c(),st=d.st<0;$('o').innerHTML=kp([['Платёж в месяц',f(d.p)+' ₸','ok'],['Остаток бюджета',f(d.left)+' ₸',d.left<0?'no':''],['Доход −20%',(st?'Дефицит ':'Остаток ')+f(Math.abs(d.st))+' ₸',st?'no':'ok'],['Переплата',f(d.over)+' ₸','']])+'<div class="card"><b>Программы банков Казахстана</b><br><br>'+B.map(function(b,i){var q=pay(d.L,b.r,Math.min(S.yrs,b.y)),off=S.down<b.d;return '<div class="bank'+(S.bank==i?' on':'')+'" data-bank="'+i+'" style="'+(off?'opacity:.55':'')+'"><div><b>'+b.n+' · '+b.r+'%</b><div class="note">'+b.p+'</div><div class="note">'+(off?'Нужен взнос от '+b.d+'%':'Переплата '+f(q*Math.min(S.yrs,b.y)*12-d.L)+' ₸')+'</div></div><b>'+f(q)+' ₸/мес</b></div>'}).join('')+'<p class="note">Ориентировочные ставки по публикациям Krisha.kz, Nur.kz, Lada.kz и Finratings.kz за 2026 год. Условия меняются, участие в программах зависит от заёмщика и объекта (например, «7-20-25» только для первичного жилья). Уточняйте в банке. Заявка в демо не отправляется.</p></div>'}},
+compare:{r:function(){var L={price:'Цена, млн ₸',rep:'Ремонт',fur:'Мебель',tr:'Транспорт за 5 лет',ut:'Коммунальные за 5 лет'};function col(k,n){return '<div class="card"><b>Квартира '+n+'</b><br><br>'+Object.keys(L).map(function(p){return '<label class="note">'+L[p]+'</label><input type="number" step="0.1" data-c="'+k+'.'+p+'" value="'+C[k][p]+'">'}).join('')+'</div>'}return '<h2>Real Cost</h2><p class="lead">Дешёвая квартира не всегда выгоднее. Меняйте цифры, итог пересчитается.</p><div class="grid">'+col('a','А')+col('b','Б')+'</div><div class="card" style="margin-top:16px" id="o"></div><p class="note">Не учитывает ипотеку, инфляцию и остаточную стоимость. Все значения вводите свои.</p>'},
+ u:function(){var a=sum(C.a),b=sum(C.b),m=Math.max(a,b),w=a<b?'А':'Б';$('o').innerHTML='<b>Совокупные расходы</b><div class="bar2" style="background:#1D1D1F;width:'+(a/m*100)+'%">А: '+a.toFixed(1)+' млн ₸</div><div class="bar2" style="background:#0071E3;width:'+(b/m*100)+'%">Б: '+b.toFixed(1)+' млн ₸</div><h2 class="ok" style="font-size:26px">'+(a==b?'Равны':'Квартира '+w+' выгоднее на '+Math.abs(a-b).toFixed(1)+' млн ₸')+'</h2>'}},
+lab:{r:function(){var n=['Профиль','Сценарии','Reverse AI','Паспорт'],b='';
+ if(ls==0)b='<h2>Ваш профиль</h2><p class="lead">Эти данные использует вся лаборатория.</p><div class="card">'+sl('price','Цена квартиры',10,80,1,'млн ₸')+sl('down','Первоначальный взнос',10,50,1,'%')+sl('inc','Доход в месяц',200,2000,10,'тыс. ₸')+sl('exp','Другие расходы',50,1000,10,'тыс. ₸')+sl('res','Накопления после взноса',0,15,.5,'млн ₸')+sl('minres','Минимальный резерв',0,5,.5,'млн ₸')+'</div>';
+ if(ls==1)b='<h2>Regret Simulator</h2><p class="lead">Условные сценарии свободного бюджета, не прогноз.</p><div class="card">'+sl('com','Дорога до работы',10,90,5,'мин')+'<label class="chk"><input type="checkbox" data-fam="1"'+(S.fam?' checked':'')+'> Через 3 года семья станет больше</label></div>';
+ if(ls==2)b='<h2>Reverse AI</h2><p class="lead">Независимый оппонент: ищет, почему покупать не стоит.</p><div class="card">'+sl('rep','Стоимость ремонта',0,8,.5,'млн ₸')+'</div>';
+ if(ls==3)b='<h2>Паспорт решения</h2><p class="lead">Итог проверки по вашим параметрам.</p>';
+ return '<div class="pills">'+n.map(function(x,i){return '<div class="pill'+(i==ls?' on':'')+'" data-step="'+i+'">'+(i+1)+'. '+x+'</div>'}).join('')+'</div>'+b+'<div id="o" style="margin-top:16px"></div><div class="row">'+(ls>0?'<button class="btn o" data-step="'+(ls-1)+'">Назад</button>':'')+(ls<3?'<button class="btn" data-step="'+(ls+1)+'">Далее</button>':'<button class="btn d" data-go="risks">К чек-листу рисков</button>')+'</div>'},
+ u:function(){var d=c(),o=$('o'),ex=S.fam?60000:0,cm=Math.max(0,S.com-30)*1000,y=[['Через 1 год',d.left],['Через 3 года',d.left-ex],['Через 5 лет',d.left-ex-cm]],bp=S.res-S.minres,rl=S.res-S.rep;
+ if(ls==0)o.innerHTML=kp([['Платёж',f(d.p)+' ₸','ok'],['Доля от дохода',d.sh.toFixed(0)+'%',d.sh>40?'warn':'ok']]);
+ if(ls==1)o.innerHTML='<div class="grid">'+y.map(function(a){var bad=a[1]<0;return '<div class="card"><span class="note">'+a[0]+'</span><br><b class="'+(bad?'no':'ok')+'" style="font-size:26px">'+(bad?'Дефицит ':'Свободно ')+f(Math.abs(a[1]))+' ₸</b></div>'}).join('')+'</div><p class="note">Допущения: +60 тыс. ₸ при росте семьи, +1 000 ₸ в месяц за каждую минуту дороги свыше 30.</p>';
+ if(ls==2)o.innerHTML='<div class="card"><b>Decision Breakpoint</b><p>'+(rl>=S.minres?'При ремонте до <b>'+bp.toFixed(1)+' млн ₸</b> резерв не опустится ниже вашего минимума. Сейчас остаётся '+rl.toFixed(1)+' млн ₸.':'<span class="no"><b>Порог превышен.</b></span> Ремонт '+S.rep+' млн ₸ оставляет резерв '+rl.toFixed(1)+' млн ₸, это меньше минимума '+S.minres+' млн ₸.')+'</p></div><div class="card" style="margin-top:12px"><b>Аргументы против покупки</b><p class="note">'+(d.sh>40?'• Платёж больше 40% дохода.<br>':'')+(d.st<0?'• При падении дохода на 20% бюджет уходит в минус.<br>':'')+(rl<S.minres?'• После ремонта резерв ниже минимума.<br>':'')+(S.com>60?'• Дорога до работы свыше часа.<br>':'')+((d.sh<=40&&d.st>=0&&rl>=S.minres&&S.com<=60)?'Серьёзных аргументов не найдено. Проверьте документы в Risk Scanner.':'')+'</p></div>';
+ if(ls==3){var ok=[['Платёж не больше 40% дохода',d.sh<=40],['Выдерживает падение дохода на 20%',d.st>=0],['Резерв после ремонта не ниже минимума',rl>=S.minres],['Свободный бюджет через 5 лет положителен',y[2][1]>=0]],n=ok.filter(function(x){return x[1]}).length;
+  o.innerHTML='<div class="card"><b>Квартира '+S.price+' млн ₸ · платёж '+f(d.p)+' ₸/мес</b><div class="note">'+B[S.bank].n+' · '+B[S.bank].p+' · '+S.rate+'% · '+S.yrs+' лет</div><h2 style="margin-top:16px" class="'+(n==4?'ok':'warn')+'">'+(n==4?'Решение выдерживает проверку':'Есть риски: '+(4-n))+'</h2>'+ok.map(function(x){return '<div class="chk"><span class="'+(x[1]?'ok':'no')+'">'+(x[1]?'✓':'✕')+'</span>'+x[0]+'</div>'}).join('')+'</div><p class="note">Условный анализ по введённым данным. Не гарантия и не финансовая консультация.</p>'}}},
+risks:{r:function(){return '<h2>Risk Scanner</h2><p class="lead">Отметьте, что уже проверили. Остальное превратим в вопросы продавцу.</p><div class="card" id="o"></div>'},
+ u:function(){var I=[['Документы на квартиру у продавца','Покажите правоустанавливающие документы.'],['Нет обременений и залога','Есть ли обременения или залог?'],['Нет долгов по коммунальным услугам','Есть ли задолженность по ЖКУ?'],['Квартира осмотрена на дефекты','Можно ли осмотреть трубы, окна, проводку?'],['Планировка соответствует документам','Была ли перепланировка, оформлена ли она?'],['Оценка и условия банка уточнены','Какую оценку примет банк?']],d=I.filter(function(x,i){return S.chk[i]}).length;
+ $('o').innerHTML='<b>Проверено: '+d+' из '+I.length+'</b><div style="height:8px;background:#E5E5EA;border-radius:4px;margin:10px 0 6px"><div style="height:8px;border-radius:4px;background:#0071E3;width:'+d/I.length*100+'%"></div></div>'+I.map(function(x,i){return '<label class="chk"><input type="checkbox" data-r="'+i+'"'+(S.chk[i]?' checked':'')+'>'+x[0]+'</label>'}).join('')+(d<I.length?'<h3>Вопросы продавцу</h3><p class="note">'+I.filter(function(x,i){return !S.chk[i]}).map(function(x){return '• '+x[1]}).join('<br>')+'</p>':'<h3 class="ok">Базовый чек-лист пройден</h3>')+'<p class="note">Для сделки обратитесь к нотариусу, юристу и оценщику.</p>'}}};
+function sum(a){return a.price+a.rep+a.fur+a.tr+a.ut}
+/* ---------- router ---------- */
+var N=[['home','Главная'],['mortgage','Ипотека'],['compare','Сравнение'],['lab','Decision Lab'],['risks','Риски']];
+$('nav').innerHTML=N.map(function(n){return '<a data-go="'+n[0]+'" id="n_'+n[0]+'">'+n[1]+'</a>'}).join('');
+function render(keep){cur=(location.hash.slice(1)||'home');if(!V[cur])cur='home';$('m').innerHTML=V[cur].r();N.forEach(function(n){$('n_'+n[0]).className=n[0]==cur?'on':''});if(V[cur].u)V[cur].u();if(!keep)scrollTo(0,0)}
+addEventListener('hashchange',function(){render()});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-step],[data-bank]');if(!t)return;
+ if(t.dataset.go){if(location.hash.slice(1)==t.dataset.go)render();else location.hash=t.dataset.go}
+ else if(t.dataset.step!=null){ls=+t.dataset.step;render()}
+ else{S.bank=+t.dataset.bank;var b=B[S.bank];S.rate=b.r;S.down=Math.max(S.down,b.d);S.yrs=Math.min(S.yrs,b.y);render(1)}});
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset.k;
+ if(k){S[k]=+t.value;$('v_'+k).textContent=t.value+' '+t.dataset.u;if(V[cur].u)V[cur].u()}
+ else if(t.dataset.c){var p=t.dataset.c.split('.');C[p[0]][p[1]]=+t.value||0;V[cur].u()}
+ else if(t.dataset.fam){S.fam=t.checked;V[cur].u()}
+ else if(t.dataset.r!=null){S.chk[t.dataset.r]=t.checked;V[cur].u()}});
+render();
+</script></body></html>
